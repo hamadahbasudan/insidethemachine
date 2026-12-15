@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-color-theme="blue-circuit">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>Inside the Machine — How Computers Work</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Inside the Machine home">
+      <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      Inside the Machine
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#architecture">Architecture</a>
+      <a href="#flow">Data Flow</a>
+      <a href="#simulation">Simulation</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> Interactive systems guide</p>
+        <h1>How a computer<br /><em>thinks in steps.</em></h1>
+        <p class="intro">A computer is a high-speed instruction machine. It receives information, converts it to binary, processes it with a CPU, stores it in memory, and sends a result to an output device.</p>
+        <a class="primary-button" href="#simulation">Run the system <span>→</span></a>
+      </div>
+
+      <div class="machine" aria-label="Abstract computer architecture">
+        <div class="machine-top">
+          <span>CORE / 01</span>
+          <span class="status"><i></i> SYSTEM ACTIVE</span>
+        </div>
+        <div class="cpu-board">
+          <div class="cpu-chip">
+            <span>CPU</span>
+            <b>8 CORE</b>
+          </div>
+          <div class="board-lines" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="board-label">DATA BUS <strong>64 BIT</strong></div>
+        </div>
+        <div class="machine-footer">
+          <div><small>CLOCK</small><strong>4.8 GHz</strong></div>
+          <div><small>MEMORY</small><strong>32 GB</strong></div>
+          <div><small>PROCESS</small><strong>READY</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture" id="architecture">
+      <div class="section-heading">
+        <p class="kicker"><span></span> Core architecture</p>
+        <h2>Four parts. One<br />continuous flow.</h2>
+      </div>
+      <div class="parts">
+        <article>
+          <span class="number">01</span>
+          <div class="part-icon input-icon" aria-hidden="true"><i></i></div>
+          <h3>Input</h3>
+          <p>Keyboard, mouse, camera, and sensors convert real-world actions into digital signals.</p>
+        </article>
+        <article>
+          <span class="number">02</span>
+          <div class="part-icon cpu-icon" aria-hidden="true"><i></i></div>
+          <h3>Processing</h3>
+          <p>The CPU fetches instructions, decodes them, executes calculations, and controls the system.</p>
+        </article>
+        <article>
+          <span class="number">03</span>
+          <div class="part-icon memory-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>Memory</h3>
+          <p>RAM holds active data for fast access, while storage preserves files when power is off.</p>
+        </article>
+        <article>
+          <span class="number">04</span>
+          <div class="part-icon output-icon" aria-hidden="true"><i></i></div>
+          <h3>Output</h3>
+          <p>The computer sends processed results to a screen, speaker, printer, or another device.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="flow-section" id="flow">
+      <div class="section-heading">
+        <p class="kicker"><span></span> The instruction cycle</p>
+        <h2>Every task follows<br />the same loop.</h2>
+      </div>
+      <div class="cycle">
+        <div class="cycle-step"><b>01</b><span>FETCH</span><p>Get the next instruction from memory.</p></div>
+        <i class="cycle-arrow">→</i>
+        <div class="cycle-step"><b>02</b><span>DECODE</span><p>Understand what operation is required.</p></div>
+        <i class="cycle-arrow">→</i>
+        <div class="cycle-step"><b>03</b><span>EXECUTE</span><p>Run the instruction in the CPU.</p></div>
+        <i class="cycle-arrow">→</i>
+        <div class="cycle-step"><b>04</b><span>STORE</span><p>Write the result back to memory.</p></div>
+      </div>
+    </section>
+
+    <section class="simulation" id="simulation">
+      <div class="simulation-copy">
+        <p class="kicker"><span></span> Live system simulation</p>
+        <h2>Watch a command<br />move through a computer.</h2>
+        <p>Start the system to follow a simple request from input to output. Each stage shows how data travels through the machine.</p>
+        <button class="primary-button" id="run-system" type="button">Start system <span>→</span></button>
+      </div>
+
+      <div class="system-console" aria-live="polite">
+        <div class="console-head">
+          <span>SYSTEM MONITOR</span>
+          <span class="console-status"><i></i> IDLE</span>
+        </div>
+        <div class="console-stage">
+          <span class="stage-label">CURRENT PROCESS</span>
+          <strong id="stage-name">Waiting for command</strong>
+          <p id="stage-message">Press “Start system” to begin the instruction cycle.</p>
+          <code id="stage-code">READY_0x00</code>
+        </div>
+        <div class="pipeline" aria-label="System pipeline">
+          <div class="pipeline-node active" data-stage="input"><i></i><span>INPUT</span></div>
+          <b></b>
+          <div class="pipeline-node" data-stage="cpu"><i></i><span>CPU</span></div>
+          <b></b>
+          <div class="pipeline-node" data-stage="memory"><i></i><span>RAM</span></div>
+          <b></b>
+          <div class="pipeline-node" data-stage="output"><i></i><span>OUTPUT</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span> Inside the Machine</a>
+    <p>Built to explain the invisible logic inside every computer.</p>
+  </footer>
+
+  <script>
+    const runButton = document.querySelector('#run-system');
+    const stageName = document.querySelector('#stage-name');
+    const stageMessage = document.querySelector('#stage-message');
+    const stageCode = document.querySelector('#stage-code');
+    const consoleStatus = document.querySelector('.console-status');
+    const nodes = [...document.querySelectorAll('.pipeline-node')];
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+    const stages = [
+      {
+        node: 'input',
+        name: '01 / INPUT',
+        message: 'A command enters the system through a keyboard or another input device.',
+        code: 'INPUT  →  01000011 01001101 01000100'
+      },
+      {
+        node: 'cpu',
+        name: '02 / CPU',
+        message: 'The control unit fetches and decodes the instruction. The arithmetic unit executes it.',
+        code: 'FETCH → DECODE → EXECUTE'
+      },
+      {
+        node: 'memory',
+        name: '03 / MEMORY',
+        message: 'The CPU loads needed data from RAM and writes the calculated result back.',
+        code: 'RAM[0x18F4]  →  11001010'
+      },
+      {
+        node: 'output',
+        name: '04 / OUTPUT',
+        message: 'The result leaves the processor and appears on a screen or another output device.',
+        code: 'OUTPUT  →  RESULT DISPLAYED'
+      }
+    ];
+
+    runButton.addEventListener('click', async () => {
+      if (runButton.disabled) return;
+
+      runButton.disabled = true;
+      runButton.textContent = 'System running...';
+      consoleStatus.innerHTML = '<i></i> RUNNING';
+
+      for (const stage of stages) {
+        nodes.forEach(node => node.classList.toggle('active', node.dataset.stage === stage.node));
+        stageName.textContent = stage.name;
+        stageMessage.textContent = stage.message;
+        stageCode.textContent = stage.code;
+        await wait(950);
+      }
+
+      nodes.forEach(node => node.classList.add('complete'));
+      stageName.textContent = '05 / COMPLETE';
+      stageMessage.textContent = 'The instruction cycle finished successfully. The system is ready for the next command.';
+      stageCode.textContent = 'STATUS  →  SUCCESS';
+      consoleStatus.innerHTML = '<i></i> COMPLETE';
+      await wait(1100);
+
+      runButton.disabled = false;
+      runButton.innerHTML = 'Run again <span>→</span>';
+      nodes.forEach(node => node.classList.remove('active', 'complete'));
+      nodes[0].classList.add('active');
+      consoleStatus.innerHTML = '<i></i> IDLE';
+    });
+  </script>
+</body>
+</html>
